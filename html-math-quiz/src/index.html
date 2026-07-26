@@ -1,0 +1,77 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Knowledge Quiz</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="grade-screen" class="grade-screen" role="dialog" aria-modal="true" aria-labelledby="grade-title">
+        <div class="grade-panel">
+            <h2 id="grade-title">選擇年級</h2>
+            <p class="grade-desc">請選擇你的年級以調整題目難度。</p>
+            <div id="grade-buttons-panel" class="grade-buttons" role="radiogroup" aria-label="年級選擇">
+                <button type="button" data-grade="1">小一</button>
+                <button type="button" data-grade="2">小二</button>
+                <button type="button" data-grade="3">小三</button>
+                <button type="button" data-grade="4">小四</button>
+                <button type="button" data-grade="5">小五</button>
+                <button type="button" data-grade="6">小六</button>
+                <button type="button" data-grade="初一">初一</button>
+                <button type="button" data-grade="初二">初二</button>
+                <button type="button" data-grade="初三">初三</button>
+                <button type="button" data-grade="高一">高一</button>
+                <button type="button" data-grade="高二">高二</button>
+                <button type="button" data-grade="高三">高三</button>
+            </div>
+            <div id="difficulty-panel" class="difficulty-panel" hidden>
+                <h3>選擇難度</h3>
+                <div class="difficulty-buttons" role="radiogroup" aria-label="難度選擇">
+                    <button type="button" data-difficulty="easy">簡單</button>
+                    <button type="button" data-difficulty="medium">中等</button>
+                    <button type="button" data-difficulty="hard">困難</button>
+                </div>
+                <button id="difficulty-back" type="button" class="secondary">返回年級選擇</button>
+            </div>
+            <div class="grade-note">你可以在重新作答時更換年級。</div>
+        </div>
+    </div>
+
+    <div class="quiz-container" role="main">
+        <h1>Math Knowledge Quiz</h1>
+        <p class="instructions">請回答以下題目。選擇題可用鍵盤方向鍵與空白鍵選取；數值題請輸入數字。</p>
+        <div class="meta">
+            <div id="progress" aria-live="polite">題目：0 / 0</div>
+            <div id="best-score" aria-live="polite">最佳分數：0 / 0</div>
+        </div>
+        <div class="filter-bar">
+            <label for="source-select">題目來源：</label>
+            <select id="source-select">
+                <option value="generated">自動生成</option>
+                <option value="bank">題庫 (按年級分類)</option>
+            </select>
+            <label for="level-select">年級篩選：</label>
+            <select id="level-select">
+                <option value="all">全部</option>
+                <option value="初一">初一</option>
+                <option value="初二">初二</option>
+                <option value="初三">初三</option>
+                <option value="高一">高一</option>
+                <option value="高二">高二</option>
+                <option value="高三">高三</option>
+            </select>
+        </div>
+        <form id="quiz" aria-describedby="quiz-help"></form>
+        <div class="controls">
+            <button id="submit" type="button">提交答案</button>
+            <button id="retry" type="button" hidden>重新作答</button>
+        </div>
+        <div id="result" aria-live="polite"></div>
+        <div id="quiz-help" class="sr-only">答題後按提交顯示分數與解答。</div>
+    </div>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
+<!-- ...existing code... -->

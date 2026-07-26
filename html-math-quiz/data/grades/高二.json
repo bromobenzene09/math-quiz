@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "level": "高二",
+      "question": "若 x² - 5x + 6 = 0，則 x = ?",
+      "options": ["2 或 3", "1 或 6", "-2 或 -3", "3 或 5"],
+      "correctAnswer": "2 或 3",
+      "difficulty": "medium"
+    },
+    {
+      "level": "高二",
+      "question": "函數 f(x) = 2x + 1 的反函數為？",
+      "options": ["(x - 1)/2", "2x - 1", "(x + 1)/2", "x + 2"],
+      "correctAnswer": "(x - 1)/2",
+      "difficulty": "medium"
+    },
+    {
+      "level": "高二",
+      "question": "求導數 d/dx (x³) = ?",
+      "options": ["3x²", "x²", "3x³", "x³"],
+      "correctAnswer": "3x²",
+      "difficulty": "easy"
+    },
+    {
+      "level": "高二",
+      "question": "x² + 4x + 1 = 0 的判別式為？",
+      "options": ["12", "8", "16", "4"],
+      "correctAnswer": "12",
+      "difficulty": "medium"
+    },
+    {
+      "level": "高二",
+      "question": "若 tan θ = 1，則 θ = ?",
+      "options": ["45°", "30°", "60°", "90°"],
+      "correctAnswer": "45°",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "level": "高三",
+      "question": "求等差數列前 5 項和：a₁ = 3，d = 4",
+      "options": ["55", "65", "75", "85"],
+      "correctAnswer": "65",
+      "difficulty": "medium"
+    },
+    {
+      "level": "高三",
+      "question": "log₁₀(1000) = ?",
+      "options": ["2", "3", "4", "1"],
+      "correctAnswer": "3",
+      "difficulty": "easy"
+    },
+    {
+      "level": "高三",
+      "question": "若向量 a = (1, 2)，b = (3, 4)，則 a + b = ?",
+      "options": ["(4, 6)", "(2, 3)", "(3, 5)", "(1, 2)"],
+      "correctAnswer": "(4, 6)",
+      "difficulty": "easy"
+    },
+    {
+      "level": "高三",
+      "question": "求極限 lim(x→2) (x² - 4)/(x - 2) = ?",
+      "options": ["2", "4", "6", "8"],
+      "correctAnswer": "4",
+      "difficulty": "medium"
+    },
+    {
+      "level": "高三",
+      "question": "若事件 A 與 B 互斥，P(A)=0.3，P(B)=0.4，則 P(A∪B)=?",
+      "options": ["0.3", "0.4", "0.7", "1.0"],
+      "correctAnswer": "0.7",
+      "difficulty": "medium"
+    }
+  ]
+}

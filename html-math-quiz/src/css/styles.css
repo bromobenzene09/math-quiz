@@ -1,0 +1,72 @@
+:root{
+    --bg:#f6f8fb;
+    --card:#fff;
+    --accent:#2b82ff;
+    --ok:#2dbf5b;
+    --bad:#ff5c5c;
+    --text:#222;
+    font-size:16px;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial;
+    background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 100%);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+}
+.quiz-container{
+    width:100%;
+    max-width:760px;
+    background:var(--card);
+    padding:1.25rem;
+    border-radius:10px;
+    box-shadow:0 6px 24px rgba(30,40,80,0.08);
+}
+h1{margin:0 0 0.5rem 0;font-size:1.5rem}
+.instructions{margin:0 0 1rem 0;color:#444}
+.meta{display:flex;gap:1rem;align-items:center;margin-bottom:0.5rem;font-size:0.95rem}
+#quiz{display:flex;flex-direction:column;gap:0.75rem}
+.question{
+    border:1px solid #e6eefc;
+    padding:0.75rem;
+    border-radius:8px;
+    background:linear-gradient(180deg,#fff,#fbfdff);
+}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem}
+.q-text{font-weight:600}
+.choices{display:flex;flex-direction:column;gap:0.4rem}
+.choice{display:flex;align-items:center;gap:0.6rem;padding:0.45rem;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.choice input{margin:0}
+.choice:hover{background:#f4f9ff}
+.choice.selected{outline:2px solid #dbefff;background:#eef8ff}
+.correct{border-color:var(--ok);background:linear-gradient(90deg,#ecfff0,#f7fff6)}
+.incorrect{border-color:var(--bad);background:linear-gradient(90deg,#fff6f6,#fff)}
+.controls{margin-top:1rem;display:flex;gap:0.5rem}
+button{
+    padding:0.6rem 0.9rem;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer;font-weight:600;
+}
+button[hidden]{display:none}
+#retry{background:#6c757d}
+#result{margin-top:1rem;padding:0.75rem;border-radius:8px;font-weight:600}
+.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.feedback{margin-top:0.5rem;font-weight:500}
+.correct-answer{color:var(--ok)}
+.wrong-answer{color:var(--bad)}
+@media (max-width:520px){
+    .quiz-container{padding:1rem}
+    h1{font-size:1.25rem}
+}
+
+/* Grade selection overlay */
+.grade-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,20,40,0.45);z-index:60}
+.grade-panel{background:var(--card);padding:1.25rem;border-radius:10px;max-width:420px;width:90%;box-shadow:0 10px 40px rgba(10,20,40,0.25);}
+.grade-buttons{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem}
+.grade-buttons button{flex:1 1 30%;padding:0.6rem;border-radius:8px;border:1px solid #e6eefc;background:transparent;color:var(--text);cursor:pointer}
+.grade-buttons button:focus{outline:3px solid #dbefff}
+.grade-desc{color:#555;margin:0}
+.grade-note{margin-top:0.5rem;font-size:0.9rem;color:#666}

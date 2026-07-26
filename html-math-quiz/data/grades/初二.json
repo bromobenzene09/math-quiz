@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "level": "初二",
+      "question": "8 + 7 = ?",
+      "options": ["14", "15", "16", "17"],
+      "correctAnswer": "15",
+      "difficulty": "easy"
+    },
+    {
+      "level": "初二",
+      "question": "15 - 6 = ?",
+      "options": ["8", "9", "10", "11"],
+      "correctAnswer": "9",
+      "difficulty": "easy"
+    },
+    {
+      "level": "初二",
+      "question": "6 × 7 = ?",
+      "options": ["40", "41", "42", "43"],
+      "correctAnswer": "42",
+      "difficulty": "easy"
+    },
+    {
+      "level": "初二",
+      "question": "24 ÷ 6 = ?",
+      "options": ["3", "4", "5", "6"],
+      "correctAnswer": "4",
+      "difficulty": "easy"
+    },
+    {
+      "level": "初二",
+      "question": "若 3x = 18，則 x = ?",
+      "options": ["5", "6", "7", "8"],
+      "correctAnswer": "6",
+      "difficulty": "easy"
+    }
+  ]
+}
