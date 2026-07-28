@@ -2,6 +2,7 @@
   "questions": [
     {
       "level": "初一",
+      "chapter": "第2章 有理数的运算",
       "question": "计算：-5 + 3 = ?",
       "options": ["-2", "2", "-8", "8"],
       "correctAnswer": "-2",
@@ -9,6 +10,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第2章 有理数的运算",
       "question": "|-3| 的值是？",
       "options": ["3", "-3", "1/3", "-1/3"],
       "correctAnswer": "3",
@@ -16,6 +18,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第3章 代数式",
       "question": "化简：3a + 2b - a + b = ?",
       "options": ["2a + 3b", "4a + 3b", "2a + b", "4a + b"],
       "correctAnswer": "2a + 3b",
@@ -23,6 +26,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第4章 整式的加减",
       "question": "去括号：-(x - y) = ?",
       "options": ["-x + y", "-x - y", "x - y", "x + y"],
       "correctAnswer": "-x + y",
@@ -30,6 +34,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第5章 一元一次方程",
       "question": "解方程：2x + 3 = 7，则 x = ?",
       "options": ["2", "3", "4", "5"],
       "correctAnswer": "2",
@@ -37,6 +42,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第5章 一元一次方程",
       "question": "某商品原价 x 元，打八折后售价为 160 元，则原价 x 为？",
       "options": ["200", "180", "160", "240"],
       "correctAnswer": "200",
@@ -44,6 +50,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第6章 几何图形初步",
       "question": "已知 ∠A = 30°，则 ∠A 的余角为？",
       "options": ["60°", "90°", "30°", "150°"],
       "correctAnswer": "60°",
@@ -51,6 +58,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第6章 几何图形初步",
       "question": "线段 AB = 8cm，点 C 是 AB 的中点，则 AC = ?",
       "options": ["4cm", "6cm", "8cm", "2cm"],
       "correctAnswer": "4cm",
@@ -58,6 +66,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第7章 相交线与平行线",
       "question": "两条直线相交，若一个角为 45°，则其对顶角的度数为？",
       "options": ["45°", "135°", "90°", "180°"],
       "correctAnswer": "45°",
@@ -65,6 +74,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第7章 相交线与平行线",
       "question": "两条直线被第三条直线所截，如果同位角相等，那么这两条直线（  ）",
       "options": ["平行", "垂直", "相交", "重合"],
       "correctAnswer": "平行",
@@ -72,6 +82,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第8章 实数",
       "question": "9 的算术平方根是？",
       "options": ["3", "-3", "±3", "81"],
       "correctAnswer": "3",
@@ -79,6 +90,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第8章 实数",
       "question": "下列哪个数是无理数？",
       "options": ["√4", "√2", "0.333...", "-1"],
       "correctAnswer": "√2",
@@ -86,6 +98,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第9章 平面直角坐标系",
       "question": "点 P (2, -3) 在第几象限？",
       "options": ["第一象限", "第二象限", "第三象限", "第四象限"],
       "correctAnswer": "第四象限",
@@ -93,6 +106,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第9章 平面直角坐标系",
       "question": "点 A (3, 4) 关于 x 轴对称的点的坐标是？",
       "options": ["(3, -4)", "(-3, 4)", "(-3, -4)", "(3, 4)"],
       "correctAnswer": "(3, -4)",
@@ -100,6 +114,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第10章 二元一次方程组",
       "question": "解方程组 { x + y = 5, x - y = 1 }，则 x = ?",
       "options": ["3", "2", "4", "6"],
       "correctAnswer": "3",
@@ -107,6 +122,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第10章 二元一次方程组",
       "question": "下列哪组是方程 2x + y = 5 的解？",
       "options": ["x=1, y=3", "x=2, y=1", "x=1, y=2", "x=0, y=4"],
       "correctAnswer": "x=1, y=3",
@@ -114,6 +130,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第11章 不等式与不等式组",
       "question": "解不等式：2x - 1 > 3，解集为？",
       "options": ["x > 2", "x < 2", "x > 1", "x < 1"],
       "correctAnswer": "x > 2",
@@ -121,6 +138,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第11章 不等式与不等式组",
       "question": "不等式组 { x > 1, x ≤ 3 } 的解集是？",
       "options": ["1 < x ≤ 3", "1 ≤ x < 3", "x > 1", "x ≤ 3"],
       "correctAnswer": "1 < x ≤ 3",
@@ -128,6 +146,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第12章 数据的收集、整理与描述",
       "question": "为了了解某校七年级学生的视力情况，从中抽取了 50 名学生进行调查，这种调查方式是？",
       "options": ["普查", "抽样调查", "全面调查", "个案调查"],
       "correctAnswer": "抽样调查",
@@ -135,6 +154,7 @@
     },
     {
       "level": "初一",
+      "chapter": "第12章 数据的收集、整理与描述",
       "question": "在扇形统计图中，某部分占总体的 30%，则其对应的扇形圆心角为？",
       "options": ["108°", "30°", "90°", "120°"],
       "correctAnswer": "108°",

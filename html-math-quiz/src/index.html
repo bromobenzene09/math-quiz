@@ -26,14 +26,19 @@
                 <button type="button" data-grade="高二">高二</button>
                 <button type="button" data-grade="高三">高三</button>
             </div>
+            <div id="chapter-panel" class="difficulty-panel" hidden>
+                <h3>選擇章節</h3>
+                <div id="chapter-buttons" class="difficulty-buttons" role="radiogroup" aria-label="章節選擇"></div>
+                <button id="chapter-back" type="button" class="secondary">返回年級選擇</button>
+            </div>
             <div id="difficulty-panel" class="difficulty-panel" hidden>
                 <h3>選擇難度</h3>
                 <div class="difficulty-buttons" role="radiogroup" aria-label="難度選擇">
-                    <button type="button" data-difficulty="easy">簡單</button>
-                    <button type="button" data-difficulty="medium">中等</button>
-                    <button type="button" data-difficulty="hard">困難</button>
+                    <button type="button" data-difficulty="easy">基础</button>
+                    <button type="button" data-difficulty="medium">巩固</button>
+                    <button type="button" data-difficulty="hard">进阶</button>
                 </div>
-                <button id="difficulty-back" type="button" class="secondary">返回年級選擇</button>
+                <button id="difficulty-back" type="button" class="secondary">返回章節選擇</button>
             </div>
             <div class="grade-note">你可以在重新作答時更換年級。</div>
         </div>

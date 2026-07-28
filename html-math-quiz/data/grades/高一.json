@@ -2,6 +2,7 @@
   "questions": [
     {
       "level": "高一",
+      "chapter": "第5章 一元一次方程",
       "question": "解方程：2x + 5 = 17",
       "options": ["5", "6", "7", "8"],
       "correctAnswer": "6",
@@ -9,6 +10,7 @@
     },
     {
       "level": "高一",
+      "chapter": "第32章 锐角三角函数",
       "question": "若 sin 30° = ?",
       "options": ["1/2", "√2/2", "√3/2", "1"],
       "correctAnswer": "1/2",
@@ -16,6 +18,7 @@
     },
     {
       "level": "高一",
+      "chapter": "第2章 有理数的运算",
       "question": "3/4 + 5/8 = ?",
       "options": ["1", "1 1/8", "1 3/8", "11/8"],
       "correctAnswer": "1 1/8",
@@ -23,6 +26,7 @@
     },
     {
       "level": "高一",
+      "chapter": "第13章 三角形",
       "question": "一個三角形兩角為 35° 和 65°，第三角為多少？",
       "options": ["80°", "90°", "100°", "85°"],
       "correctAnswer": "80°",
@@ -30,6 +34,7 @@
     },
     {
       "level": "高一",
+      "chapter": "第13章 三角形",
       "question": "若矩形長 12，寬 5，面積為多少？",
       "options": ["60", "17", "24", "30"],
       "correctAnswer": "60",

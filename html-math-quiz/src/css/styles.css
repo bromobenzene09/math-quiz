@@ -39,7 +39,10 @@ h1{margin:0 0 0.5rem 0;font-size:1.5rem}
 }
 .q-head{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:0.5rem}
 .q-text{font-weight:600}
-.q-level{font-size:0.95rem;color:#555}
+.q-meta{display:flex;flex-wrap:wrap;gap:0.5rem}
+.q-badge{font-size:0.92rem;color:#555;background:#f2f7ff;border:1px solid #dcecff;padding:0.2rem 0.5rem;border-radius:999px}
+.q-level{color:#2f5ec7}
+.q-chapter{color:#6a4f00;background:#fff8e6;border-color:#f2d98c}
 .q-image{margin-top:0.25rem}
 .q-image img{max-width:100%;height:auto;border-radius:8px;display:block}
 .choices{display:flex;flex-direction:column;gap:0.4rem}

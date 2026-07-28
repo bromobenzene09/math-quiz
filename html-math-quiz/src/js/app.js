@@ -12,6 +12,9 @@ const levelSelect = document.getElementById('level-select');
 const gradeScreen = document.getElementById('grade-screen');
 const gradeButtonsPanel = gradeScreen ? gradeScreen.querySelector('#grade-buttons-panel') : null;
 const gradeButtons = gradeButtonsPanel ? gradeButtonsPanel.querySelectorAll('button[data-grade]') : [];
+const chapterPanel = gradeScreen ? document.getElementById('chapter-panel') : null;
+const chapterButtonsContainer = chapterPanel ? document.getElementById('chapter-buttons') : null;
+const chapterBackBtn = chapterPanel ? document.getElementById('chapter-back') : null;
 const difficultyPanel = gradeScreen ? document.getElementById('difficulty-panel') : null;
 const difficultyButtons = difficultyPanel ? difficultyPanel.querySelectorAll('button[data-difficulty]') : [];
 const difficultyBackBtn = difficultyPanel ? document.getElementById('difficulty-back') : null;
@@ -20,6 +23,7 @@ let questions = [];
 let answers = {}; // id -> selected value
 let currentGrade = 3;
 let currentDifficulty = 'all';
+let currentChapter = 'all';
 let pendingGrade = null;
 let useBank = true; // enforce static bank-only mode
 let bankQuestions = [];
@@ -89,7 +93,8 @@ async function loadBank(gradeValue = null){
 
         bankQuestions = results.flat().map((q, index) => ({
             ...q,
-            level: q.level || q.grade || q.category || '未知'
+            level: q.level || q.grade || q.category || '未知',
+            chapter: q.chapter || q.chapterName || q.section || ''
         }));
         currentBankFile = bankPaths.join(', ');
     }catch(e){
@@ -99,17 +104,57 @@ async function loadBank(gradeValue = null){
     }
 }
 
+function renderChapterButtons(){
+    if(!chapterButtonsContainer) return;
+    chapterButtonsContainer.innerHTML = '';
+
+    const chapters = Array.from(new Set(bankQuestions
+        .map(q => String(q.chapter || q.chapterName || q.section || '').trim())
+        .filter(Boolean)));
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.setAttribute('data-chapter', 'all');
+    allBtn.textContent = '全部章節';
+    allBtn.addEventListener('click', ()=>{
+        currentChapter = 'all';
+        if(chapterPanel) chapterPanel.hidden = true;
+        if(difficultyPanel) difficultyPanel.hidden = false;
+    });
+    chapterButtonsContainer.appendChild(allBtn);
+
+    chapters.forEach((chapter) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-chapter', chapter);
+        btn.textContent = chapter;
+        btn.addEventListener('click', ()=>{
+            currentChapter = chapter;
+            if(chapterPanel) chapterPanel.hidden = true;
+            if(difficultyPanel) difficultyPanel.hidden = false;
+        });
+        chapterButtonsContainer.appendChild(btn);
+    });
+}
+
 function render(){
     questions = [];
 
     if(useBank){
         const lvl = levelSelect ? levelSelect.value : 'all';
         const difficulty = getCurrentDifficulty();
+        const chapter = currentChapter || 'all';
         let pool = bankQuestions.slice();
         if(lvl && lvl !== 'all') {
             pool = pool.filter(q => {
                 const qLevel = String(q.level || q.grade || q.category || '').trim();
                 return qLevel === lvl;
+            });
+        }
+        if(chapter && chapter !== 'all'){
+            pool = pool.filter(q => {
+                const qChapter = String(q.chapter || q.chapterName || q.section || '').trim();
+                return qChapter === chapter;
             });
         }
         if(difficulty && difficulty !== 'all'){
@@ -136,7 +181,8 @@ function render(){
                     type: 'mc',
                     choices,
                     answer: String(src.correctAnswer ?? src.answer ?? ''),
-                    level: src.level || lvl || '未知'
+                    level: src.level || lvl || '未知',
+                    chapter: src.chapter || src.chapterName || src.section || ''
                 });
             });
         }
@@ -169,11 +215,22 @@ function render(){
             legend.appendChild(imageWrapper);
         }
 
-        if(q.level){
-            const levelBadge = document.createElement('span');
-            levelBadge.className = 'q-level';
-            levelBadge.textContent = ` [${q.level}]`;
-            legend.appendChild(levelBadge);
+        if(q.level || q.chapter){
+            const meta = document.createElement('div');
+            meta.className = 'q-meta';
+            if(q.level){
+                const levelBadge = document.createElement('span');
+                levelBadge.className = 'q-badge q-level';
+                levelBadge.textContent = `年級：${q.level}`;
+                meta.appendChild(levelBadge);
+            }
+            if(q.chapter){
+                const chapterBadge = document.createElement('span');
+                chapterBadge.className = 'q-badge q-chapter';
+                chapterBadge.textContent = `章節：${q.chapter}`;
+                meta.appendChild(chapterBadge);
+            }
+            legend.appendChild(meta);
         }
 
         wrap.appendChild(legend);
@@ -280,16 +337,22 @@ retryBtn.addEventListener('click', ()=>{
 
 if(gradeButtons && gradeButtons.length){
     gradeButtons.forEach(btn=>{
-        btn.addEventListener('click', ()=>{
+        btn.addEventListener('click', async ()=>{
             pendingGrade = btn.getAttribute('data-grade');
+            currentChapter = 'all';
+            if(levelSelect) levelSelect.value = pendingGrade;
             if(gradeButtonsPanel) gradeButtonsPanel.hidden = true;
-            if(difficultyPanel) difficultyPanel.hidden = false;
+            if(chapterPanel) chapterPanel.hidden = false;
+            if(difficultyPanel) difficultyPanel.hidden = true;
+            await loadBank(pendingGrade);
+            renderChapterButtons();
         });
     });
 }
 
 if(gradeScreen) {
     gradeScreen.style.display = 'flex';
+    if(chapterPanel) chapterPanel.hidden = true;
     if(difficultyPanel) difficultyPanel.hidden = true;
 } else {
     (async ()=>{
@@ -305,6 +368,14 @@ if(levelSelect){
         render();
     });
 }
+
+if(chapterBackBtn){
+    chapterBackBtn.addEventListener('click', ()=>{
+        if(chapterPanel) chapterPanel.hidden = true;
+        if(gradeButtonsPanel) gradeButtonsPanel.hidden = false;
+        if(difficultyPanel) difficultyPanel.hidden = true;
+    });
+}
 if(difficultyButtons && difficultyButtons.length){
     difficultyButtons.forEach(btn=>{
         btn.addEventListener('click', async ()=>{
@@ -317,6 +388,7 @@ if(difficultyButtons && difficultyButtons.length){
                 pendingGrade = null;
             }
             if(gradeScreen) gradeScreen.style.display = 'none';
+            if(chapterPanel) chapterPanel.hidden = true;
             if(difficultyPanel) difficultyPanel.hidden = true;
             if(gradeButtonsPanel) gradeButtonsPanel.hidden = false;
             render();
@@ -326,6 +398,6 @@ if(difficultyButtons && difficultyButtons.length){
 if(difficultyBackBtn){
     difficultyBackBtn.addEventListener('click', ()=>{
         if(difficultyPanel) difficultyPanel.hidden = true;
-        if(gradeButtonsPanel) gradeButtonsPanel.hidden = false;
+        if(chapterPanel) chapterPanel.hidden = false;
     });
 }

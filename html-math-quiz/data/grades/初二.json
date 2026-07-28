@@ -2,6 +2,7 @@
   "questions": [
     {
       "level": "初二",
+      "chapter": "第2章 有理数的运算",
       "question": "8 + 7 = ?",
       "options": ["14", "15", "16", "17"],
       "correctAnswer": "15",
@@ -9,6 +10,7 @@
     },
     {
       "level": "初二",
+      "chapter": "第2章 有理数的运算",
       "question": "15 - 6 = ?",
       "options": ["8", "9", "10", "11"],
       "correctAnswer": "9",
@@ -16,6 +18,7 @@
     },
     {
       "level": "初二",
+      "chapter": "第2章 有理数的运算",
       "question": "6 × 7 = ?",
       "options": ["40", "41", "42", "43"],
       "correctAnswer": "42",
@@ -23,6 +26,7 @@
     },
     {
       "level": "初二",
+      "chapter": "第2章 有理数的运算",
       "question": "24 ÷ 6 = ?",
       "options": ["3", "4", "5", "6"],
       "correctAnswer": "4",
@@ -30,6 +34,7 @@
     },
     {
       "level": "初二",
+      "chapter": "第5章 一元一次方程",
       "question": "若 3x = 18，則 x = ?",
       "options": ["5", "6", "7", "8"],
       "correctAnswer": "6",

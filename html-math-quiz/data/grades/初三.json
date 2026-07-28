@@ -2,6 +2,7 @@
   "questions": [
     {
       "level": "初三",
+      "chapter": "第5章 一元一次方程",
       "question": "若 2x + 3 = 11，則 x = ?",
       "options": ["3", "4", "5", "6"],
       "correctAnswer": "4",
@@ -9,6 +10,7 @@
     },
     {
       "level": "初三",
+      "chapter": "第2章 有理数的运算",
       "question": "3/4 + 1/4 = ?",
       "options": ["1", "1/2", "3/4", "2"],
       "correctAnswer": "1",
@@ -16,6 +18,7 @@
     },
     {
       "level": "初三",
+      "chapter": "第6章 几何图形初步",
       "question": "一個長方形長 8，寬 5，面積為多少？",
       "options": ["30", "35", "40", "45"],
       "correctAnswer": "40",
@@ -23,6 +26,7 @@
     },
     {
       "level": "初三",
+      "chapter": "第2章 有理数的运算",
       "question": "15% 的 200 是多少？",
       "options": ["20", "25", "30", "35"],
       "correctAnswer": "30",
@@ -30,6 +34,7 @@
     },
     {
       "level": "初三",
+      "chapter": "第3章 代数式",
       "question": "若 a = 2，b = 3，則 2a + b = ?",
       "options": ["5", "6", "7", "8"],
       "correctAnswer": "7",
