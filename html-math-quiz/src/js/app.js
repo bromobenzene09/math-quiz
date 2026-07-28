@@ -131,6 +131,8 @@ function render(){
                 questions.push({
                     id,
                     text: src.question || src.text || '',
+                    image: src.image || src.imageUrl || '',
+                    imageAlt: src.imageAlt || src.alt || '',
                     type: 'mc',
                     choices,
                     answer: String(src.correctAnswer ?? src.answer ?? ''),
@@ -138,6 +140,8 @@ function render(){
                 });
             });
         }
+    }
+
     // bank-only mode; dynamic generation removed
     answers = {};
     quizEl.innerHTML = '';
@@ -148,7 +152,30 @@ function render(){
         wrap.setAttribute('aria-labelledby', `${q.id}-label`);
         const legend = document.createElement('legend');
         legend.className = 'q-head';
-        legend.innerHTML = `<span id="${q.id}-label" class="q-text">(${idx+1}) ${q.text}</span>` + (q.level? `<span class="q-level"> [${q.level}]</span>`: '');
+
+        const textSpan = document.createElement('span');
+        textSpan.id = `${q.id}-label`;
+        textSpan.className = 'q-text';
+        textSpan.textContent = `(${idx+1}) ${q.text || ''}`;
+        legend.appendChild(textSpan);
+
+        if(q.image){
+            const imageWrapper = document.createElement('div');
+            imageWrapper.className = 'q-image';
+            const img = document.createElement('img');
+            img.src = q.image;
+            img.alt = q.imageAlt || `第 ${idx+1} 題圖片`;
+            imageWrapper.appendChild(img);
+            legend.appendChild(imageWrapper);
+        }
+
+        if(q.level){
+            const levelBadge = document.createElement('span');
+            levelBadge.className = 'q-level';
+            levelBadge.textContent = ` [${q.level}]`;
+            legend.appendChild(levelBadge);
+        }
+
         wrap.appendChild(legend);
 
         const choices = document.createElement('div');
